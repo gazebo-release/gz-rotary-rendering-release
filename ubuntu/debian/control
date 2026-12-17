@@ -118,6 +118,31 @@ Description: Gazebo Rendering classes and functions for robot apps - Development
  .
  Ogre2 component shared library
 
+# Transitional packages: the ogre1 component was removed in #6. An installed
+# libgz-rendering-ogre1-dev pins libgz-rendering-core-dev (= <its version>),
+# so without a newer libgz-rendering-ogre1-dev "apt-get upgrade" keeps back
+# gz-rendering and, through it, gz-gui, gz-sensors and gz-sim.
+# Drop these once Rotary is released.
+Package: libgz-rendering-ogre1-dev
+Architecture: all
+Section: oldlibs
+Depends: ${misc:Depends}
+Multi-Arch: foreign
+Description: transitional package - Ogre1 support was removed
+ The Ogre 1.9 render engine is no longer part of Gazebo Rendering in the
+ Rotary collection. This empty package replaces the old one so the rest of
+ Gazebo Rendering can be upgraded. It can be safely removed.
+
+Package: libgz-rendering-ogre1
+Architecture: all
+Section: oldlibs
+Depends: ${misc:Depends}
+Multi-Arch: foreign
+Description: transitional package - Ogre1 support was removed
+ The Ogre 1.9 render engine is no longer part of Gazebo Rendering in the
+ Rotary collection. This empty package replaces the old one so the rest of
+ Gazebo Rendering can be upgraded. It can be safely removed.
+
 Package: libgz-rendering-dev
 Architecture: any
 Section: libdevel
